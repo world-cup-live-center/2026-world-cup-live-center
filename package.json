@@ -1,0 +1,7 @@
+{
+  "name": "world-cup-live-center",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

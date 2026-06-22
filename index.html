@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dunya Kupasi Merkezi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+
+    <main class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">18 Haziran 2026 | Dunya Kupasi Merkezi</p>
+          <h1>Mac sonuclari, gelecek fikstur ve puan tablolarini tek ekranda yonetin.</h1>
+          <p class="hero-text">
+            Bu arayuz, 2026 Dunya Kupasi icin anlik bir turnuva gorunumu sunar.
+            Sonuclar, yaklasan maclar ve grup dengesi ayni akista izlenebilir.
+          </p>
+
+          <div id="sync-status" class="sync-status" data-mode="loading">
+            Canli veri baglantisi kontrol ediliyor...
+          </div>
+          <div class="summary-grid" id="summary-grid"></div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="panel-label">Siradaki vitrin maci</div>
+          <div id="featured-match" class="featured-match"></div>
+          <p class="panel-note">
+            Canli veri baglantisi varsa ekran otomatik yenilenir. API erisimi yoksa son
+            snapshot verisi gosterilmeye devam eder.
+          </p>
+        </aside>
+      </header>
+
+      <section class="filter-panel">
+        <div class="filter-copy">
+          <p class="section-kicker">Filtreler</p>
+          <h2>Takim veya asama bazli hizli tarama</h2>
+        </div>
+
+        <div class="filter-controls">
+          <div class="filter-field filter-field-search">
+            <span class="filter-label">Takim ara</span>
+            <label class="search-field" for="team-search">
+              <input
+                id="team-search"
+                type="search"
+                placeholder="Ornek: Arjantin, Fransa, Brezilya"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+
+          <div class="filter-field filter-field-stage">
+            <span class="filter-label">Asama</span>
+            <div class="stage-filter">
+              <div id="stage-chips" class="stage-chips"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="live-now-bar" class="live-now-bar" data-state="idle">
+        <div id="live-now-content" class="live-now-content"></div>
+        <button id="live-now-action" class="live-now-action" type="button" hidden>
+          Canli detayi ac
+        </button>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel panel-live" id="live-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Canli</p>
+              <h2>Canli maclar</h2>
+            </div>
+            <span id="live-count" class="count-badge"></span>
+          </div>
+          <div id="live-list" class="match-list"></div>
+        </article>
+
+        <article class="panel panel-results">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Sonuclar</p>
+              <h2>Bitmis maclar</h2>
+            </div>
+            <span id="results-count" class="count-badge"></span>
+          </div>
+          <div id="results-list" class="match-list"></div>
+          <div id="results-actions" class="list-actions"></div>
+        </article>
+
+        <article class="panel panel-upcoming">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Takvim</p>
+              <h2>Gelecek maclar</h2>
+            </div>
+            <span id="upcoming-count" class="count-badge"></span>
+          </div>
+          <div id="upcoming-list" class="upcoming-list"></div>
+          <div id="upcoming-actions" class="list-actions"></div>
+        </article>
+
+        <article class="panel panel-standings">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Tablolar</p>
+              <h2>Puan durumlari</h2>
+            </div>
+            <span id="standings-count" class="count-badge"></span>
+          </div>
+          <div id="standings-grid" class="standings-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <div id="live-detail-modal" class="live-detail-modal" hidden>
+      <div id="live-detail-backdrop" class="live-detail-backdrop"></div>
+      <article class="live-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="live-detail-title">
+        <button id="live-detail-close" class="live-detail-close" type="button" aria-label="Pencereyi kapat">
+          ×
+        </button>
+        <div id="live-detail-content" class="live-detail-content"></div>
+      </article>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
