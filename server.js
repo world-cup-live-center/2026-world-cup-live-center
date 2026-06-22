@@ -5,7 +5,7 @@ const path = require("path");
 const ROOT_DIR = __dirname;
 const DEFAULT_PORT = Number(process.env.PORT || 4174);
 const MAX_PORT_ATTEMPTS = 10;
-const HOST = "127.0.0.1";
+const HOST = process.env.HOST || "0.0.0.0";
 const API_BASE = "https://api.football-data.org/v4";
 const CACHE_TTL_MS = 30_000;
 const LIVE_STATUSES = new Set(["IN_PLAY", "PAUSED", "EXTRA_TIME", "PENALTY_SHOOTOUT", "LIVE"]);
@@ -580,7 +580,8 @@ function listenWithFallback(startPort, attemptsLeft) {
       throw error;
     })
     .listen(startPort, HOST, () => {
-      console.log(`World Cup merkezi hazir: http://${HOST}:${startPort}`);
+      const displayHost = HOST === "0.0.0.0" ? "localhost" : HOST;
+      console.log(`World Cup merkezi hazir: http://${displayHost}:${startPort}`);
     });
 }
 
